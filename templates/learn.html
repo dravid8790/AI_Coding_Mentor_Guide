@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<div class="panel"><span class="eyebrow">CONCEPT LIBRARY</span><h1 class="mt-2">Learn a concept</h1>
+<p class="muted">Choose a topic. The mentor also uses TF-IDF similarity to match programming keywords to concepts.</p>
+<form method="post" class="row g-2"><div class="col-md-8">
+<select name="concept" class="form-select">{% for name in concepts %}<option value="{{ name }}">{{ name.title() }}</option>{% endfor %}</select></div>
+<div class="col-md-4"><button class="btn btn-primary w-100">Learn Concept</button></div></form>
+{% if result %}<div class="result mt-4"><pre>{{ result }}</pre></div>{% endif %}
+</div>{% endblock %}

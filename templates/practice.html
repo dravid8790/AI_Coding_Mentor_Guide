@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+<div class="panel"><span class="eyebrow">BUILD YOUR SKILLS</span><h1 class="mt-2">Practice problems</h1>
+<form method="post" class="row g-3"><div class="col-md-6"><label class="form-label">Concept</label>
+<select name="concept" class="form-select">{% for name in concepts %}<option>{{ name }}</option>{% endfor %}</select></div>
+<div class="col-md-4"><label class="form-label">Difficulty</label><select name="difficulty" class="form-select"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
+<div class="col-md-2 d-flex align-items-end"><button class="btn btn-primary w-100">Get Problem</button></div></form>
+{% if result %}<div class="result mt-4"><pre>{{ result }}</pre></div>{% endif %}</div>{% endblock %}

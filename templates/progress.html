@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<span class="eyebrow">LEARNING DASHBOARD</span><h1 class="mt-2 mb-4">Your progress</h1>
+<div class="row g-3 mb-4">
+{% for label, value in [('Concepts learned', progress.concept_count), ('Problems practiced', progress.problems), ('Code reviews', progress.reviews), ('Sessions', progress.sessions)] %}
+<div class="col-6 col-lg-3"><div class="stat"><div class="muted">{{ label }}</div><div class="display-6 fw-bold">{{ value }}</div></div></div>{% endfor %}
+</div>
+<div class="panel"><h4>Concepts completed</h4>{% if progress.concepts %}{% for concept in progress.concepts %}<span class="concept-chip">{{ concept }}</span>{% endfor %}{% else %}<p class="muted">No concepts recorded yet. Visit Learn to begin.</p>{% endif %}
+<p class="mt-4 muted">Last activity: {{ progress.last_active }}</p>
+<a class="btn btn-outline-danger btn-sm" href="/reset" onclick="return confirm('Reset your progress?')">Reset progress</a>
+</div>{% endblock %}

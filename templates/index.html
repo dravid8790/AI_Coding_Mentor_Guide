@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block content %}
+<div class="hero p-4 p-md-5 mb-4"><span class="eyebrow">YOUR PERSONAL PROGRAMMING ASSISTANT</span>
+<h1 class="display-5 fw-bold mt-2">Learn to code with confidence.</h1>
+<p class="lead">Understand Python code, identify common issues and improve your programming skills.</p>
+</div>
+<div class="row g-4">
+<div class="col-lg-8"><div class="panel">
+<h3>Code Lab</h3><p class="muted">Paste Python code below and choose an action.</p>
+<form method="post">
+<textarea class="form-control codebox mb-3" name="code" rows="13" placeholder="def greet(name):&#10;    print('Hello', name)">{{ code }}</textarea>
+<div class="d-flex flex-wrap gap-2">
+<button class="btn btn-primary" name="action" value="explain">Explain Code</button>
+<button class="btn btn-outline-primary" name="action" value="review">Review / Detect Errors</button>
+<button class="btn btn-outline-primary" name="action" value="improve">Suggest Improvements</button>
+<button class="btn btn-outline-dark" name="action" value="quality">Quality Score</button>
+</div></form>
+{% if result %}<div class="result mt-4"><h5>Mentor Feedback</h5><pre>{{ result }}</pre></div>{% endif %}
+</div></div>
+<div class="col-lg-4"><div class="panel h-100"><h4>What you can do</h4>
+<ul class="feature-list"><li>Understand code structure</li><li>Check common Python errors</li><li>Explore programming concepts</li><li>Practice by difficulty level</li><li>Track learning progress</li></ul>
+<h5 class="mt-4">Available concepts</h5>{% for name in concepts %}<span class="concept-chip">{{ name }}</span>{% endfor %}
+</div></div></div>{% endblock %}
