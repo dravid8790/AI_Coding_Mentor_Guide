@@ -56,3 +56,6 @@ This is an educational prototype, not a full AI code-execution or security-analy
 
 ## Internship alignment
 The project implements the core ideas in the AI-LT-005 brief: concept learning, code explanation, error detection, practice generation, improvement suggestions, session/progress tracking and reporting support. It uses Python, NLP-style TF-IDF matching, Pandas, scikit-learn, AST code analysis and JSON storage. NLTK/spaCy are not mandatory in this implementation; they can be added as an extension for richer natural-language processing.
+=======
+# AI_Coding_Mentor_Guide
+>>>>>>> d2ad7112c56674c5be28dfe70efa2e5eaea207b2
